@@ -736,11 +736,12 @@ Now follows the start/stop script:
   nano /opt/mangos/wowadmin
 Fill it with:
 `
+``
 <code bash wowadmin>
-#! /bin/bash
+`#! /bin/bash`
 
 # the introduction:
-###################################################################################################
+`###################################################################################################`
 # MaNGOS server start | restart | stop script. Version: 2023/02/03-22h00
 # Provides a means to (auto-re)start the login- and world-servers while
 # giving access to the console and safely run them as a unprivileged user (mangos)
