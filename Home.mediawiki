@@ -15,11 +15,11 @@ Parts that are called <color #d70a53>Extra</color> or <color #d70a53>Optional</c
 
 ===== *** PREPARATIONS: *** =====
 
-To go directly to install MaNGOS, click [[~#install_mangos|here]]\\
-https://github.com/Florian-2023/MaNGOS-on-Linux/wiki#install-mangos\\
-To go directly to install MaNGOS, click [[wiki#install_mangos|here]]\\
-To go directly to install MaNGOS, click [[MaNGOS-on-Linux/wiki#install_mangos|here]]\\
-To go directly to install MaNGOS, click [[wiki#install_mangos|here]]\\
+To go directly to install MaNGOS, click [[~#install_mangos|here]] \\
+https://github.com/Florian-2023/MaNGOS-on-Linux/wiki#install-mangos \\
+To go directly to install MaNGOS, click [[wiki#install_mangos|here]] \\
+To go directly to install MaNGOS, click [[MaNGOS-on-Linux/wiki#install_mangos|here]] \\
+To go directly to install MaNGOS, click [[wiki#install_mangos|here]] \\
 
 
 ==== Get yourself a PC ====
