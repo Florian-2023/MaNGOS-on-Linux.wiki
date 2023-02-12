@@ -735,7 +735,7 @@ You can use some other number than 202, if you feel like it.
 Now follows the start/stop script:
   nano /opt/mangos/wowadmin
 Fill it with:
-
+`
 <code bash wowadmin>
 #! /bin/bash
 
@@ -1134,7 +1134,7 @@ esac
 
 exit 0
 </code>
-
+`
 make it executable:
   chmod a+x /etc/init.d/wowservice
 Update-rc.d to copy symlinks to all runlevels so that the WoW Server starts on bootup:\\
