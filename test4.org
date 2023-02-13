@@ -738,7 +738,7 @@ Fill it with:
 <code bash wowadmin>
 =
 #! /bin/bash
-=
+
 # the introduction:
 ###################################################################################################
 # MaNGOS server start | restart | stop script. Version: 2023/02/03-22h00
@@ -1035,7 +1035,7 @@ esac
 exit 0
 
 </code>
-
+=
 **** make it executable: ****
 
   chmod a+x /opt/mangos/wowadmin
