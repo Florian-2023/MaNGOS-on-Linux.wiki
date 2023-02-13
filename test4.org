@@ -736,8 +736,9 @@ Now follows the start/stop script:
 Fill it with:
 
 <code bash wowadmin>
+=
 #! /bin/bash
-
+=
 # the introduction:
 ###################################################################################################
 # MaNGOS server start | restart | stop script. Version: 2023/02/03-22h00
