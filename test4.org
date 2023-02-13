@@ -17,7 +17,7 @@ Parts that are called <color #d70a53>Extra</color> or <color #d70a53>Optional</c
 
 To go directly to install MaNGOS, click [[~#install_mangos|here]]\\
 
-=== Get yourself a PC ===
+*** Get yourself a PC ***
 And an USB-stick. Mostly any PC of the last 10 years will do.\\
 Connect the PC to the Internet.\\
 For the compilation the PC needs to have about 4GB of RAM (more is better),\\
@@ -25,7 +25,7 @@ or, if you have ca. 10 to 15GB diskspace and 4GB RAM to spare, you can run it in
 Depending or your experience, Internet-speed and speed of your PC, it will take between 1-2h and a whole afternoon or more.
 
 
-=== Install Devuan 4 Chimaera ===
+*** Install Devuan 4 Chimaera ***
 
 There is a manual for installing Devuan: https://www.devuan.org/os/documentation/install-guides/chimaera/install-devuan\\
 If you have no experience with installing linux, you can find many more guides on the web.\\
@@ -57,7 +57,7 @@ Nearly everywhere there is a default that can be chosen.\\
 \\
 At the
 
-=== software selection ===
+*** software selection ***
 however, make sure to install <color #d70a53>SSH-server</color>, you do not need anything else and can remove the marks for those.\\
 
 When the GRUB bootloader is going to be installed, choose your harddisk, not the usb-stick.\\
@@ -70,13 +70,13 @@ If you use a linux-distibution that uses a desktop, you can open a console.\\
 All commands are written as being used by the <color #d70a53>root</color> account.\\
 If you want to use another account, make use of [[~#install_sudo|sudo]].\\
 
-=== Install sudo ===
+*** Install sudo ***
 
   apt-get install sudo
 
   usermod -aG sudo <username>
 
-=== Get ip-address ===
+*** Get ip-address ***
 Type:
   hostname -I | awk '{print $1}'
 or
@@ -103,7 +103,7 @@ And click on Open.\\
 Now you have a console from where all the rest of the installation will be done.
 
 
-=== Install screen ===
+*** Install screen ***
 (You can skip this, but) Screen is a life-saver for when you work remotely, If you start a screen and your connection fails, 
 you can pick it back up once you have your connection back.\\
 If you were running a long task, (like the compiling below,) it will not be interrupted and can run to completion. \\
@@ -152,7 +152,7 @@ to see the screens of the root-user.
 
 
 
-=== Prepare SSH for public key authentication ===
+*** Prepare SSH for public key authentication ***
 *** Semi-optional ***\\
 The SSH-connection can be made more secure by using public key authentication:\\
 You can skip this if you only use SSH in your local network, but it is much better to prevent the use of normal passwords to log in on SSH.\\
@@ -167,7 +167,7 @@ Then save and close and set the permissions right:\\
 
 Now you can login (also as root) without using a password.\\
 
-=== *** Optional: *** ===
+*** *** Optional: *** ***
 (You can [[~#end_of_optional|Skip]] this, if you want, but I use it on my server.)
   cp /etc/ssh/sshd_config /etc/ssh/sshd_config.org
   nano /etc/ssh/sshd_config
@@ -189,10 +189,10 @@ When there are no errors, run:
 You have reached private server SERVERNAME.
 
  Notice:
- ====
+ ***=
    This is a private server.
    All connections are monitored and recorded.
- ====
+ ***=
    Access to this system is not permitted
    unless you have been given permission in
    person by the owner of this system.
@@ -202,7 +202,7 @@ You have reached private server SERVERNAME.
    security or any other aspect of this system
    you can send an email to the following
    addres: YOUR@EMAIL.ADDRESS
-  ====
+  ***=
 
 </file>
 
@@ -225,11 +225,11 @@ You have reached private server SERVERNAME.
   sshd -t
   service ssh restart
 
-=== *** End of Optional *** ===
+*** *** End of Optional *** ***
 == Installing some tools I like ==
 *** Optional but handy ***
 [[~#end_of_preparations|(Skip)]]
-=== Midnight Commander ===
+*** Midnight Commander ***
 A handy 2-pane filemanager for the console.
   apt-get install mc 
   
@@ -241,11 +241,11 @@ change in section <color #22b14c>[Misc]</color> to read:
   timeformat_recent=%F %T
   timeformat_old=%F %T
 This will be very helpful when dealing with migrations.\\
-=== ntpdate ===
+*** ntpdate ***
 To keep your clock at the right time
   apt-get install ntp ntpdate
 (If asked, use : pool.ntp.org)
-=== WEBMIN ===
+*** WEBMIN ***
 I also like to use Webmin, a handy help for server admins.\\
 
   nano /etc/apt/sources.list.d/Webmin.list
@@ -308,7 +308,7 @@ openssl x509 -x509toreq -in $file -signkey $file >> $file
 /etc/init.d/webmin restart
 </file>
 
-=== Remove a message in cron ===
+*** Remove a message in cron ***
 
 *** Optional ***
   nano /etc/pam.d/common-session-noninteractive
@@ -323,7 +323,7 @@ Restart cron:
 \\
 
 = Install MaNGOS =
-=== Clone VMaNGOS ===
+*** Clone VMaNGOS ***
 core and database from git:\\
 
   apt-get install git
@@ -338,7 +338,7 @@ core and database from git:\\
 To go directly to install the Core, click [[~#core|here]]\\
 = Database =
 
-=== Install MariaDB ===
+*** Install MariaDB ***
 If you think of useing MySQL, MySQL was sold to Oracle and all the cool kids now use MariaDB.\\
   apt-get update
   apt-get install mariadb-server
@@ -351,7 +351,7 @@ In the examples the database-password is mangos.
 
 
 
-===  Create DB structure ===
+***  Create DB structure ***
 
 <file>
 echo -e "CREATE DATABASE \`realmd\`;
@@ -370,7 +370,7 @@ FLUSH PRIVILEGES;
 mysql -u root -pmangos < structure.sql
 rm structure.sql
 </file>
-=== Fill the DB ===
+*** Fill the DB ***
   apt-get update
   apt-get install p7zip-full wget curl
   
@@ -386,7 +386,7 @@ rm structure.sql
   mysql -u mangos -pmangos --database=logs < vmangos/core/sql/logs.sql
   mysql -u mangos -pmangos --database=realmd < vmangos/core/sql/logon.sql
 
-=== realmlist-line ===
+*** realmlist-line ***
 This line is to fill the realmlist-table.:
   echo -e "INSERT INTO \`realmd\`.\`realmlist\` (\`name\`, \`address\`, \`localAddress\`, \`localSubnetMask\`, \`realmbuilds\`) VALUES ('$(hostname)', '$(curl https://ipinfo.io/ip 2>/dev/null)', '$(hostname -I | awk '{print $1}')', '$(/sbin/ifconfig eth0 | awk '/netmask/{print $4}')', '5875 6005 6141'); " > realmlist.sql
 
@@ -422,7 +422,7 @@ Then type:
   mysql -u mangos -pmangos --database=realmd < realmlist.sql
   rm realmlist.sql
 
-=== Migrations ===
+*** Migrations ***
 
 There will most likely be migrations that are updates to the databases and they need to be added.\\
 
@@ -449,7 +449,7 @@ and lastly the logon_db:
 = Core =
 Taken from: https://github.com/vmangos/wiki/wiki/Compiling-on-Ubuntu\\
 
-=== Install dependencies ===
+*** Install dependencies ***
 
   apt-get install g++
 
@@ -465,7 +465,7 @@ instead of:\\
 
   apt-get install build-essential checkinstall
 
-=== Prepare for compilation ===
+*** Prepare for compilation ***
 
 
 
@@ -477,7 +477,7 @@ instead of:\\
 
   cmake ~/vmangos/core  -DUSE_EXTRACTORS=0 -DCMAKE_INSTALL_PREFIX=/opt/mangos/
 
-=== Compile ===
+*** Compile ***
 This will take a long time, you can work on [[~#heidisql|HeidiSQL]] in the meantime
 
   export ACE_ROOT=/usr/include/ace
@@ -485,12 +485,12 @@ This will take a long time, you can work on [[~#heidisql|HeidiSQL]] in the meant
 
   make -j4
 
-=== Deploy ===
+*** Deploy ***
 N.b. <color #d70a53>Make install</color> puts the files in <color #d70a53>/opt/mangos/bin/</color>
   make install
   cd ~
 
-=== Get the dbc-files and the maps etc. ===
+*** Get the dbc-files and the maps etc. ***
 
 <WRAP left round important 99%>
 Make sure that you get the dbc-files and the maps, mmaps and vmaps.\\ 
@@ -530,11 +530,11 @@ After this the bropack-folder can be deleted:
   rm -r bropack
 (I also tested it in a VM with 1(!) core and it takes a looong time. It might be better to do the extraction on your main PC and upload the files to the new server.)\\
 
-=== copy the config-files ===
+*** copy the config-files ***
   cp /opt/mangos/etc/realmd.conf.dist /opt/mangos/etc/realmd.conf
   cp /opt/mangos/etc/mangosd.conf.dist /opt/mangos/etc/mangosd.conf
   
-=== Edit conf-files: ===
+*** Edit conf-files: ***
 
 (This is <color #d70a53>Optional</color>, you can [[~#heidisQL|Skip]] it, but look at it anyway.)\\
 
@@ -564,14 +564,14 @@ HonorDir = "/opt/mangos/logs/honor"
 That is what I do (see [[~#mangosdconf|below]]).
 \\
 If you leave it empty (e.g. LogsDir = "") then you will not get any logs.
-=== Realmd.conf ===
+*** Realmd.conf ***
   nano /opt/mangos/etc/realmd.conf
 
   LogsDir = "/opt/mangos/logs/realmd"
 
   LogTimestamp = 1
 (Or 0 if you don't want to use timestamps.)
-=== Mangosd.conf ===
+*** Mangosd.conf ***
 
   nano /opt/mangos/etc/mangosd.conf
 
@@ -601,7 +601,7 @@ It is needed for [[~#uploading_website| website to create accounts]], see below.
 \\
 There are lots of other options that you can change, but to you make the servers run, they can be left as they are.
 
-=== Make the directories: ===
+*** Make the directories: ***
 If there are no directories for the log-files, there will be no logs! So make them now.
   mkdir /opt/mangos/logs
   mkdir /opt/mangos/logs/mangosd
@@ -646,7 +646,7 @@ Double-click on the netmask in the localSubnetMask colunm and change it\\
 from <color #d70a53>255.255.255.0</color> to <color #d70a53><the netmask of the linux machine></color> and press [Enter]. (if needed.)\\
 If needed, you can Double-click the <color #d70a53>RealmName (e.g.: VMaNGOS)</color> in the name column and change it to a name you like and press [Enter].\\
 Save the changes with: [Ctrl] + [Enter].\\
-=== Restoring from backup ===
+*** Restoring from backup ***
 Have your backups of the characters and the realmd databases ready.
 To restore the characters from backup, select the characters database and Click: File, Load SQL file ... [Ctrl] + O, 
 and open your characters backup-file. Then press [F9] to import it.\\
@@ -657,7 +657,7 @@ Then do the same for the realmd database.
 https://kb.bytehouse.co.uk/content/13/299/en/how-to-backup-&-restore-mysql-using-heidisql.html\\
 == Starting the servers for the 1st time ==
 
-=== Start the login-server ===
+*** Start the login-server ***
 <file>
 cd /opt/mangos/bin
 ./realmd
@@ -665,7 +665,7 @@ cd /opt/mangos/bin
 (This terminal-window will stay open.)
 If useing screen type <color #d70a53>[CTRL] + a</color>, then <color #d70a53>d</color> .\\
 
-=== And the world-server ===
+*** And the world-server ***
 
 Open another terminal window (e.g. with [Alt]+[F2]) or, for another screen type:
   screen -S MANGOSD
@@ -674,7 +674,7 @@ cd /opt/mangos/bin
 ./mangosd
 </file>(This terminal-window will stay open)
 
-=== Create a GM account: ===
+*** Create a GM account: ***
 
 N.B.! This account is ALSO used in the [[~#uploading_website|website to create accounts]].\\
 In the mangosd console type:
@@ -688,8 +688,8 @@ In the mangosd console type:
 Later you should change the password for something secret, probably... 8-)
   .account set password admin something_secret something_secret
 .account set password $account $password $password
-=== Login with WoW-client ===
-=== Change the realmlist ===
+*** Login with WoW-client ***
+*** Change the realmlist ***
 Edit the realmlist.wtf to:
 <WRAP center round info 60%>
   set realmlist <the IP-Number of your server>
@@ -710,10 +710,10 @@ So close down both windows and read on to learn how to:\\
 
 
 
-=== install screen (if not done already) ===
+*** install screen (if not done already) ***
 If you skipped this before, click [[~#install_screen|here]] to install and setup (GNU) screen.
 
-=== Set-up mangos user ===
+*** Set-up mangos user ***
 
   groupadd mangos -g 202
 
@@ -723,7 +723,7 @@ If you skipped this before, click [[~#install_screen|here]] to install and setup
 
 You can use some other number than 202, if you feel like it.
 
-=== Create the directory to hold the backups: ===
+*** Create the directory to hold the backups: ***
 
 
   mkdir /opt/mangos/databasebackups
@@ -1035,7 +1035,7 @@ exit 0
 
 </code>
 
-=== make it executable: ===
+*** make it executable: ***
 
   chmod a+x /opt/mangos/wowadmin
 Then type:
@@ -1074,7 +1074,7 @@ Then restart cron:
   service cron restart
 \\
 == Make WoWserver start on boot ==
-=== wowservice (daemon) ===
+*** wowservice (daemon) ***
 (This is for init.d, the systemd-version is [[~#wowservice_systemd_version|below]].)
   nano /etc/init.d/wowservice
 
@@ -1155,7 +1155,7 @@ This can also be done with webmin, System / Bootup and Shutdown
 </WRAP>
  
 
-=== wowservice systemd version ==
+*** wowservice systemd version ==
 <WRAP round info 100%>
 (N.B.! This is only needed if you can not use the above version for init.d .
 If you have followed this manual completely, you do not need this part.)\\
@@ -1207,14 +1207,14 @@ Check the status of the sevice with the command:
 
 \\
 == PHP and Apache==
-=== Install Apache: ===
+*** Install Apache: ***
 
   apt-get install apache2
 
 and then check in browser:
 [[http://yourserver.ip|http://<yourserver_ip>]]\\ 
 
-=== Install php: ===
+*** Install php: ***
 
   apt-get install php php7.4-mysql php7.4-curl php7.4-soap 
 \\
@@ -1241,7 +1241,7 @@ and then check in browser:
 [[http://yourserver.ip/info.php|http://<yourserver_ip>/info.php]]\\ 
 \\
 
-=== Enable SOAP ===
+*** Enable SOAP ***
 
 The website now uses SOAP to create accounts, therefore SOAP needs to be enabled in mangosd.conf:
 (If not done already in the beginning.)
@@ -1253,7 +1253,7 @@ Restart the server
   /opt/mangos/wowadmin restart
 \\
 
-=== Uploading website ===
+*** Uploading website ***
 Together with this manual, I included the files for the simple website that is included in the bropack.\\
 If you want, you can put them in the <color #d70a53>/var/www/html</color> -folder.\\
 Use a SFTP-program to upload the website. E.g.: https://winscp.net\\
