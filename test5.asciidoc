@@ -339,13 +339,19 @@ To go directly to install the Core, click [[~#core|here]]\\
 * Database *
 
 *** Install MariaDB ***
-If you think of useing MySQL, MySQL was sold to Oracle and all the cool kids now use MariaDB.\\
+If you think of useing MySQL, MySQL was sold to Oracle and all the cool kids now use MariaDB.
+
   apt-get update
   apt-get install mariadb-server
+
 To check if it is running:
+
   service mariadb status
+
 run
+
   mysql_secure_installation
+
 to set the root password. You can choose all the defaults.\\
 In the examples the database-password is mangos.
 
