@@ -352,7 +352,7 @@ In the examples the database-password is mangos.
 
 
 ****  Create DB structure ****
-
++
 <file>
 echo -e "CREATE DATABASE \`realmd\`;
 CREATE DATABASE \`mangos\`;
@@ -370,6 +370,7 @@ FLUSH PRIVILEGES;
 mysql -u root -pmangos < structure.sql
 rm structure.sql
 </file>
++
 **** Fill the DB ****
   apt-get update
   apt-get install p7zip-full wget curl
