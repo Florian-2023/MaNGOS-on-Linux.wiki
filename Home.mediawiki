@@ -9,15 +9,13 @@ Was Fully tested and worked fine as of 2023-01-23.\\
 is meant to be typed in exactly as it is shown.\\
 To copy / paste it is the best and the easiest.\\
 
-Parts that are called <color #d70a53>Extra</color> or <color #d70a53>Optional</color> are things
- that I done on my server because of my own preference, it is not needed per se.\\
+Parts that are called <color #d70a53>Extra</color> or <color #d70a53>Optional</color> are things that I done on my server because of my own preference, it is not needed per se.\\
 
 
 ===== *** PREPARATIONS: *** =====
 
 To go directly to install MaNGOS, click [[~#install_mangos|here]] \\
 https://github.com/Florian-2023/MaNGOS-on-Linux/wiki#install-mangos | here \\
-https://github.com/Florian-2023/MaNGOS-on-Linux/wiki#install-mangos \\
 https://github.com/Florian-2023/MaNGOS-on-Linux/wiki#install-mangos \\
 To go directly to install MaNGOS, click [[wiki#install_mangos|here]] \\
 To go directly to install MaNGOS, click [[MaNGOS-on-Linux/wiki#install_mangos|here]] \\
